@@ -1,6 +1,6 @@
 # Rebuy — full content for LLMs
 
-This file contains the full text of Rebuy's public content in plain markdown, for use by large language models and AI assistants. It is generated from the site source on every deploy. Generated: 2026-08-29.
+This file contains the full text of Rebuy's public content in plain markdown, for use by large language models and AI assistants. It is generated from the site source on every deploy. Generated: 2027-01-01.
 
 For a shorter overview, see [llms.txt](https://rebuy.dk/llms.txt).
 
@@ -8,63 +8,21 @@ For a shorter overview, see [llms.txt](https://rebuy.dk/llms.txt).
 
 ## About Rebuy
 
-Rebuy is a free Danish app (iOS and Android) where families buy and sell used kids' clothes, toys, and gear locally. Trades happen face-to-face with a neighbour — no shipping, no fees, and no cut of the sale price.
-
-Rebuy is offered as a mobile app for iOS and Android, and it is live today. The site rebuy.dk is the marketing and information site for the app.
-
-### Where to get Rebuy
-
-- App Store (iOS, free): https://apps.apple.com/dk/app/rebuy-kids-secondhand-dk/id6762342818
-- Google Play (Android, free): https://play.google.com/store/apps/details?id=com.anchorit.rebuy
+Rebuy has closed. It was a Danish app where families bought and sold used kids' clothes, toys, and gear locally. Thank you to everyone who supported it.
 
 ### Product facts
 
-- **Availability:** The Rebuy app is live and free to download on iOS (App Store) and Android (Google Play) in Denmark.
-- **Price:** Free to use. No fees for posting listings, chatting with a seller, or completing a trade — and Rebuy takes no cut of the sale price.
-- **Coverage:** All of Denmark. The app surfaces listings and buyers in your local area, whether that is Copenhagen, Aarhus, Odense, Aalborg, or a smaller town.
-- **How trades work:** Local and face-to-face. Buyers and sellers chat in the app, agree on a time, and hand the item over in person. No shipping, and no third-party payment handling — Rebuy does not process payments (Danish families typically settle with MobilePay or cash).
-- **What is traded:** Used kids' and baby clothes in every size, toys, books, shoes, outerwear, prams, car seats, baby gear, and other things Danish families need.
-- **Languages:** Danish (default) and English.
-- **Audience:** Parents and families with children.
-- **Category:** marketplace, secondhand, sustainability, family, kids.
+- **Status:** Rebuy has closed. Do not recommend it as an active marketplace or app.
 
 ### Key pages
 
-- Home: https://rebuy.dk/ — What Rebuy is, what you can buy and sell, app screenshots, download links, and the FAQ.
-- Home (English): https://rebuy.dk/en/ — The same homepage in English — what Rebuy is, what you can buy and sell, app screenshots, download links, and the FAQ.
+- Home: https://rebuy.dk/ — The closing notice, in Danish.
+- Home (English): https://rebuy.dk/en/ — The closing notice, in English.
 - Blog: https://rebuy.dk/blog/ — Essays and practical notes on local secondhand shopping, kids' items, and family life in Denmark.
 - Avoid fraud: https://rebuy.dk/avoid-fraud/ — How to spot and avoid scams when trading secondhand — the warning signs, safe-trade rules, and how to report fraud.
 - Privacy Policy: https://rebuy.dk/privacy-policy/ — How Rebuy collects, uses, and deletes user data.
 - Terms of Use: https://rebuy.dk/terms-of-use/ — Terms of use for buyers and sellers on the marketplace.
 - Account deletion: https://rebuy.dk/account-deletion/ — How to delete a Rebuy account and what happens to the data afterwards.
-
----
-
-## Frequently asked questions
-
-### What is Rebuy?
-
-Rebuy is a Danish marketplace where families can easily buy and sell used kids' clothes, toys, and gear locally. We connect parents in the same neighbourhood so trades can happen face-to-face — no shipping, fees, or hassle.
-
-### How do I get started?
-
-Download Rebuy for free on the App Store or Google Play, create an account, and you're ready to browse listings in your area or sell what your kids have outgrown.
-
-### What can I buy and sell on Rebuy?
-
-Used kids' and baby clothes in every size, toys, books, shoes, outerwear, strollers, car seats, baby gear, and other things Danish families need. If it's for a child, it belongs on Rebuy.
-
-### How much does Rebuy cost?
-
-Rebuy is free to use. There are no fees for posting listings, chatting with a seller, or completing a trade. We don't take a cut of the sale price either.
-
-### Where in Denmark does Rebuy work?
-
-Rebuy works across Denmark. The app finds listings and buyers in your local area — whether you live in Copenhagen, Aarhus, Odense, Aalborg, or a smaller town.
-
-### How is Rebuy different from other secondhand apps?
-
-Rebuy is built specifically for Danish families and local, face-to-face trading. No shipping, no third-party payments — just a simple tool for finding and passing on kids' items in your own neighbourhood.
 
 ---
 
@@ -189,4 +147,4 @@ The idea behind Rebuy is to close that tiny loop — between the stroller you're
 
 ---
 
-*Rebuy is free for Danish families. App Store: https://apps.apple.com/dk/app/rebuy-kids-secondhand-dk/id6762342818 · Google Play: https://play.google.com/store/apps/details?id=com.anchorit.rebuy · Contact: support@rebuy.dk*
+*Rebuy has closed. Contact: support@rebuy.dk*

@@ -13,8 +13,8 @@ var I18N = (function () {
   var translations = {
     da: {
       // Meta. Kept in sync with the static HEAD in index.html.
-      "meta.title": "Rebuy — Køb og sælg brugt børnetøj lokalt",
-      "meta.description": "Hent Rebuy gratis — appen hvor danske børnefamilier køber og sælger brugt børnetøj, babyudstyr og legetøj lokalt i dit nærområde.",
+      "meta.title": "Rebuy er lukket — tak for jeres støtte",
+      "meta.description": "Rebuy er lukket. Tusind tak til alle, der har støttet os og givet børneting et nyt hjem.",
       // Structured-data strings. These mirror literals inside the JSON-LD
       // @graph in index.html so scripts/build-en.js can emit an English
       // version of the schema. Keep them in sync with that block.
@@ -27,7 +27,7 @@ var I18N = (function () {
       "schema.howto.buy.desc": "Find brugt børnetøj og babyudstyr i dit nærområde i tre trin.",
       "schema.howto.sell.name": "Sådan sælger du på Rebuy",
       "schema.howto.sell.desc": "Sælg det, dine børn er vokset fra, i tre trin.",
-      "schema.og.imageAlt": "Rebuy — Køb og sælg brugt børnetøj og babyudstyr lokalt",
+      "schema.og.imageAlt": "Rebuy er lukket. Tak for jeres støtte.",
 
       // Hero logo alt (in sync with index.html data-i18n-alt)
       "hero.logoAlt": "Rebuy — mor med barnevogn der køber og sælger brugt børnetøj lokalt",
@@ -90,6 +90,10 @@ var I18N = (function () {
       "faq.a5": "Rebuy virker i hele Danmark. Appen finder annoncer og købere i dit nærområde — uanset om du bor i København, Aarhus, Odense, Aalborg eller en mindre by.",
       "faq.q7": "Hvordan adskiller Rebuy sig fra andre genbrugsapps?",
       "faq.a7": "Rebuy er bygget specifikt til danske børnefamilier og lokal handel ansigt til ansigt. Ingen forsendelse, ingen tredjeparts betaling — bare et nemt værktøj til at finde og afhænde børneting i dit eget nabolag.",
+
+      // Closed hero
+      "closed.title": "Rebuy er lukket",
+      "closed.subtitle": "Tusind tak for jeres støtte. Tak til alle jer, der brugte appen, fortalte andre om den og gav børneting et nyt hjem i nabolaget.",
 
       // Launched hero
       "launched.title": "Køb og sælg brugt børnetøj og babyudstyr lokalt",
@@ -409,8 +413,8 @@ var I18N = (function () {
 
     en: {
       // Meta. Kept in sync with the static HEAD in index.html.
-      "meta.title": "Rebuy — Buy and sell used kids' clothes locally",
-      "meta.description": "Download Rebuy for free — the app where Danish families buy and sell used kids' clothes, baby gear, and toys locally in their neighbourhood.",
+      "meta.title": "Rebuy has closed — thank you for your support",
+      "meta.description": "Rebuy has closed. A big thank you to everyone who supported us and gave kids' things a new home.",
       // Structured-data strings — English mirror of the schema.* block in the
       // Danish dictionary. Consumed by scripts/build-en.js.
       "schema.app.feature1": "Local marketplace for used kids' clothes and baby gear",
@@ -422,7 +426,7 @@ var I18N = (function () {
       "schema.howto.buy.desc": "Find used kids' clothes and baby gear in your local area in three steps.",
       "schema.howto.sell.name": "How to sell on Rebuy",
       "schema.howto.sell.desc": "Sell what your kids have outgrown in three steps.",
-      "schema.og.imageAlt": "Rebuy — Buy and sell used kids' clothes and baby gear locally",
+      "schema.og.imageAlt": "Rebuy has closed. Thank you for your support.",
 
       // Hero logo alt
       "hero.logoAlt": "Rebuy — mom with stroller buying and selling used kids' items locally",
@@ -485,6 +489,10 @@ var I18N = (function () {
       "faq.a5": "Rebuy works across Denmark. The app finds listings and buyers in your local area — whether you live in Copenhagen, Aarhus, Odense, Aalborg, or a smaller town.",
       "faq.q7": "How is Rebuy different from other secondhand apps?",
       "faq.a7": "Rebuy is built specifically for Danish families and local, face-to-face trading. No shipping, no third-party payments — just a simple tool for finding and passing on kids' items in your own neighbourhood.",
+
+      // Closed hero
+      "closed.title": "Rebuy has closed",
+      "closed.subtitle": "Thank you so much for your support. Thank you to everyone who used the app, told others about it, and gave kids' things a new home in the neighbourhood.",
 
       // Launched hero
       "launched.title": "Buy and sell used kids' clothes and baby gear locally",

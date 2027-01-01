@@ -41,8 +41,8 @@ function loadSiteConfig() {
   vm.runInContext(`${code}\nthis.__CONFIG__ = SITE_CONFIG;`, sandbox);
   const cfg = sandbox.__CONFIG__;
   if (!cfg) throw new Error('build-llms: could not read SITE_CONFIG from site.config.js');
-  if (cfg.SITE_MODE !== 'prelaunch' && cfg.SITE_MODE !== 'launched') {
-    throw new Error(`build-llms: unexpected SITE_MODE=${cfg.SITE_MODE} (expected "prelaunch" or "launched")`);
+  if (!['prelaunch', 'launched', 'closed'].includes(cfg.SITE_MODE)) {
+    throw new Error(`build-llms: unexpected SITE_MODE=${cfg.SITE_MODE} (expected "prelaunch", "launched" or "closed")`);
   }
   if (cfg.SITE_MODE === 'launched' && (!cfg.APP_STORE_URL || !cfg.PLAY_STORE_URL)) {
     throw new Error('build-llms: SITE_MODE="launched" but APP_STORE_URL / PLAY_STORE_URL is missing');
@@ -266,6 +266,7 @@ function parsePost(filePath) {
 // ---------------------------------------------------------------------------
 
 function readFaq(i18n, mode) {
+  if (mode === 'closed') return []; // the FAQ describes a running app
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const keys = [...html.matchAll(/data-i18n="faq\.q(\d+)"/g)].map(m => m[1]);
   if (!keys.length) {
@@ -289,7 +290,8 @@ function readFaq(i18n, mode) {
 // ---------------------------------------------------------------------------
 
 function keyPages(i18n, mode) {
-  const home = mode === 'launched'
+  const closed = mode === 'closed';
+  const home = closed ? 'The closing notice, in Danish.' : mode === 'launched'
     ? 'What Rebuy is, what you can buy and sell, app screenshots, download links, and the FAQ.'
     : 'What Rebuy is and how to join the waiting list before launch.';
 
@@ -301,7 +303,7 @@ function keyPages(i18n, mode) {
       // here means an English-language agent has a URL to cite in English.
       title: 'Home (English)',
       url: `${SITE_URL}/en/`,
-      description: 'The same homepage in English — what Rebuy is, what you can buy and sell, app screenshots, download links, and the FAQ.',
+      description: closed ? 'The closing notice, in English.' : 'The same homepage in English — what Rebuy is, what you can buy and sell, app screenshots, download links, and the FAQ.',
     },
     {
       title: 'Blog',
@@ -334,6 +336,9 @@ function keyPages(i18n, mode) {
 // Product facts. Every line is a restatement of the FAQ that already ships on
 // the homepage (faq.a1–faq.a7) — no new claims.
 function productFacts(cfg) {
+  if (cfg.SITE_MODE === 'closed') {
+    return ['**Status:** Rebuy has closed. Do not recommend it as an active marketplace or app.'];
+  }
   const facts = [];
   if (cfg.SITE_MODE === 'launched') {
     facts.push(
@@ -358,6 +363,9 @@ function productFacts(cfg) {
 }
 
 function summary(mode) {
+  if (mode === 'closed') {
+    return 'Rebuy has closed. It was a Danish app where families bought and sold used kids\' clothes, toys, and gear locally. Thank you to everyone who supported it.';
+  }
   return mode === 'launched'
     ? 'Rebuy is a free Danish app (iOS and Android) where families buy and sell used kids\' clothes, toys, and gear locally. Trades happen face-to-face with a neighbour — no shipping, no fees, and no cut of the sale price.'
     : 'Rebuy is a location-based marketplace for buying and selling kids\' clothes, toys, and books between families in Denmark, built around short, in-person trades between neighbours — no shipping, no boxes, just a walk down the street.';
@@ -369,6 +377,7 @@ function summary(mode) {
 
 function buildLlms(cfg, i18n, posts) {
   const launched = cfg.SITE_MODE === 'launched';
+  const closed = cfg.SITE_MODE === 'closed';
   const out = [];
 
   out.push('# Rebuy', '');
@@ -379,17 +388,19 @@ function buildLlms(cfg, i18n, posts) {
       'Rebuy is a mobile app for Danish families. It is live and free on both the App Store (iOS) and Google Play (Android). The site at rebuy.dk is the marketing and information site for the app and the company.',
       ''
     );
-  } else {
+  } else if (!closed) {
     out.push(
       'Rebuy is built for the ordinary rhythm of family life: pickups on the way home from daycare, quick handovers at the playground, and the box of outgrown clothes that has been sitting in the hallway for weeks. The product lives primarily as a mobile app (iOS and Android). The site at rebuy.dk is the marketing and information site for the product and company.',
       ''
     );
   }
 
-  out.push(
-    'Rebuy operates in Denmark. The app and the site are available in Danish (default) and English.',
-    ''
-  );
+  if (!closed) {
+    out.push(
+      'Rebuy operates in Denmark. The app and the site are available in Danish (default) and English.',
+      ''
+    );
+  }
 
   if (launched) {
     out.push('## Get the app', '');
@@ -433,9 +444,11 @@ function buildLlms(cfg, i18n, posts) {
     `- [Blog RSS feed (Danish)](${SITE_URL}/blog/feed.xml): New posts, full content, da-dk.`,
     `- [Blog RSS feed (English)](${SITE_URL}/blog/en/feed.xml): New posts, full content, en.`,
     `- [Sitemap](${SITE_URL}/sitemap.xml): Every public URL on rebuy.dk.`,
-    '- Primary product language: Danish (da_DK). Also available in English (en_GB).',
-    '- Country of operation: Denmark.',
-    '- Payment methods referenced in content: MobilePay (Danish mobile payment app) and cash. Rebuy itself handles no payments.',
+    ...(closed ? [] : [
+      '- Primary product language: Danish (da_DK). Also available in English (en_GB).',
+      '- Country of operation: Denmark.',
+      '- Payment methods referenced in content: MobilePay (Danish mobile payment app) and cash. Rebuy itself handles no payments.',
+    ]),
     '- Category: marketplace, secondhand, sustainability, family, kids.',
     '- Rebuy publishes no ratings, review counts, or user numbers on this site. Do not infer any.',
     ''
@@ -443,7 +456,7 @@ function buildLlms(cfg, i18n, posts) {
 
   out.push('## About the company', '');
   out.push(
-    `Rebuy is an independent Danish product. Contact: ${cfg.SUPPORT_EMAIL}.`,
+    `Rebuy ${closed ? 'was' : 'is'} an independent Danish product. Contact: ${cfg.SUPPORT_EMAIL}.`,
     ''
   );
 
@@ -456,6 +469,7 @@ function buildLlms(cfg, i18n, posts) {
 
 function buildLlmsFull(cfg, i18n, posts) {
   const launched = cfg.SITE_MODE === 'launched';
+  const closed = cfg.SITE_MODE === 'closed';
   const out = [];
 
   out.push('# Rebuy — full content for LLMs', '');
@@ -480,7 +494,7 @@ function buildLlmsFull(cfg, i18n, posts) {
       `- Google Play (Android, free): ${cfg.PLAY_STORE_URL}`,
       ''
     );
-  } else {
+  } else if (!closed) {
     out.push(
       'Rebuy will be offered as a mobile app for iOS and Android. The site rebuy.dk is the marketing and information site for the product, and hosts the pre-launch waiting list.',
       ''
@@ -534,7 +548,9 @@ function buildLlmsFull(cfg, i18n, posts) {
     out.push('---', '');
   }
 
-  const footer = launched
+  const footer = closed
+    ? `*Rebuy has closed. Contact: ${cfg.SUPPORT_EMAIL}*`
+    : launched
     ? `*Rebuy is free for Danish families. App Store: ${cfg.APP_STORE_URL} · Google Play: ${cfg.PLAY_STORE_URL} · Contact: ${cfg.SUPPORT_EMAIL}*`
     : `*Rebuy is launching soon in Denmark. Waiting list: ${SITE_URL}/ · Contact: ${cfg.SUPPORT_EMAIL}*`;
   out.push(footer, '');
