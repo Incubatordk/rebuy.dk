@@ -1,7 +1,8 @@
 const SITE_CONFIG = {
   // "prelaunch" = teaser page with email signup
   // "launched"  = app download page with store links
-  SITE_MODE: "launched",
+  // "closed"    = farewell page (Rebuy has shut down)
+  SITE_MODE: "closed",
 
   // Appwrite config for email signup (pre-launch mode only)
   APPWRITE_ENDPOINT: "https://base.anchorit.dk/v1",

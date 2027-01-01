@@ -1,17 +1,15 @@
 #!/usr/bin/env node
-// Strips the inactive mode block from index.html based on SITE_MODE in
+// Strips the inactive mode blocks from index.html based on SITE_MODE in
 // site.config.js.
 //
-// Why: keeping both <section id="prelaunch-content"> and <section
-// id="launched-content"> in the deployed HTML creates contradictory signals
-// for crawlers — two <h1> tags, "coming soon" meta description next to a
-// downloadable-app body, etc. This script removes whichever block doesn't
-// match the active mode so the deployed page has exactly one narrative.
+// Why: keeping more than one of #prelaunch-content, #launched-content and
+// #closed-content in the deployed HTML creates contradictory signals for
+// crawlers (several <h1> tags, a download CTA next to "Rebuy has closed").
+// The deployed page must have exactly one narrative.
 //
-// Source repo keeps both sections (with HTML build markers around them) so
-// local dev can preview either via ?mode=launched / ?mode=prelaunch URL
-// params. The script only runs in CI deploy. Locally, run `make modes`
-// to test the stripped output.
+// Source repo keeps all sections (with HTML build markers around them) so
+// local dev can preview each via the ?mode= URL param. The script only runs
+// in CI deploy. Locally, run `make modes` to test the stripped output.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -21,6 +19,8 @@ const HTML_PATH = path.join(ROOT, 'index.html');
 const PREVIEW_HTML_PATH = path.join(ROOT, 'index.preview.html');
 const CONFIG_PATH = path.join(ROOT, 'site.config.js');
 
+const MODES = ['prelaunch', 'launched', 'closed'];
+
 function readSiteMode() {
   const src = fs.readFileSync(CONFIG_PATH, 'utf8');
   const match = src.match(/SITE_MODE:\s*["']([^"']+)["']/);
@@ -28,8 +28,8 @@ function readSiteMode() {
     throw new Error('build-modes: could not find SITE_MODE in site.config.js');
   }
   const mode = match[1];
-  if (mode !== 'prelaunch' && mode !== 'launched') {
-    throw new Error(`build-modes: unexpected SITE_MODE=${mode} (expected "prelaunch" or "launched")`);
+  if (!MODES.includes(mode)) {
+    throw new Error(`build-modes: unexpected SITE_MODE=${mode} (expected one of ${MODES.join(", ")})`);
   }
   return mode;
 }
@@ -48,14 +48,13 @@ function stripBlock(html, name) {
   return html.slice(0, startIdx) + html.slice(sliceEnd).replace(/^\n/, '');
 }
 
-function unhideLaunched(html) {
-  // When deploying in launched mode, the surviving launched section should
-  // not start hidden. The CSS .hidden class is added by main.js as a
-  // mode-switching guard; in launched-only builds the guard is moot, but
-  // dropping it here means the section is visible even if main.js fails.
+function unhide(html, mode) {
+  // The surviving section must not start hidden. The .hidden class is only a
+  // mode-switching guard for local dev; dropping it here means the section is
+  // visible even if main.js fails.
   return html.replace(
-    '<section id="launched-content" class="hidden">',
-    '<section id="launched-content">'
+    `<section id="${mode}-content" class="hidden">`,
+    `<section id="${mode}-content">`
   );
 }
 
@@ -70,7 +69,7 @@ function buildPreview(source) {
     '<meta name="robots" content="noindex, nofollow">'
   );
   fs.writeFileSync(PREVIEW_HTML_PATH, preview);
-  console.log('build-modes: wrote index.preview.html (both sections, noindex)');
+  console.log('build-modes: wrote index.preview.html (all sections, noindex)');
 }
 
 function build() {
@@ -80,17 +79,13 @@ function build() {
   // Generate the preview first — it intentionally has both sections.
   buildPreview(source);
 
-  // Then strip the inactive block from the production HTML.
+  // Then strip the inactive blocks from the production HTML.
   let html = source;
-  if (mode === 'prelaunch') {
-    html = stripBlock(html, 'launched');
-  } else {
-    html = stripBlock(html, 'prelaunch');
-    html = unhideLaunched(html);
-  }
+  for (const other of MODES.filter(m => m !== mode)) html = stripBlock(html, other);
+  html = unhide(html, mode);
 
   fs.writeFileSync(HTML_PATH, html);
-  console.log(`build-modes: SITE_MODE=${mode} — stripped the inactive section from index.html`);
+  console.log(`build-modes: SITE_MODE=${mode} — stripped the inactive sections from index.html`);
 }
 
 build();

@@ -9,8 +9,8 @@
        out of scope for a meta-only fix. See issue #108. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://umami.robert-jensen.dk; connect-src 'self' https://base.anchorit.dk https://umami.robert-jensen.dk; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Rebuy — Køb og sælg brugt børnetøj lokalt</title>
-  <meta name="description" content="Hent Rebuy gratis — appen hvor danske børnefamilier køber og sælger brugt børnetøj, babyudstyr og legetøj lokalt i dit nærområde.">
+  <title>Rebuy er lukket — tak for jeres støtte</title>
+  <meta name="description" content="Rebuy er lukket. Tusind tak til alle, der har støttet os og givet børneting et nyt hjem.">
   <link rel="canonical" href="https://rebuy.dk/">
   <link rel="alternate" type="text/plain" title="llms.txt — overview for AI assistants" href="https://rebuy.dk/llms.txt">
   <link rel="alternate" type="text/plain" title="llms-full.txt — full site content for AI assistants" href="https://rebuy.dk/llms-full.txt">
@@ -21,8 +21,8 @@
   <script defer src="https://umami.robert-jensen.dk/script.js" data-website-id="ab067f06-e505-4511-97f9-28536a14614b" data-performance="true"></script>
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Rebuy — Køb og sælg brugt børnetøj lokalt">
-  <meta property="og:description" content="Hent Rebuy gratis — appen hvor danske børnefamilier køber og sælger brugt børnetøj, babyudstyr og legetøj lokalt i dit nærområde.">
+  <meta property="og:title" content="Rebuy er lukket — tak for jeres støtte">
+  <meta property="og:description" content="Rebuy er lukket. Tusind tak til alle, der har støttet os og givet børneting et nyt hjem.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rebuy.dk/">
   <meta property="og:locale" content="da_DK">
@@ -31,24 +31,16 @@
   <meta property="og:image" content="https://rebuy.dk/assets/logos/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rebuy — Køb og sælg brugt børnetøj og babyudstyr lokalt">
+  <meta property="og:image:alt" content="Rebuy er lukket. Tak for jeres støtte.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rebuy — Køb og sælg brugt børnetøj lokalt">
-  <meta name="twitter:description" content="Hent Rebuy gratis — appen hvor danske børnefamilier køber og sælger brugt børnetøj, babyudstyr og legetøj lokalt i dit nærområde.">
+  <meta name="twitter:title" content="Rebuy er lukket — tak for jeres støtte">
+  <meta name="twitter:description" content="Rebuy er lukket. Tusind tak til alle, der har støttet os og givet børneting et nyt hjem.">
   <meta name="twitter:image" content="https://rebuy.dk/assets/logos/og-image.png">
 
-  <!-- Structured Data
-       @graph bundles Organization, WebSite, MobileApplication and FAQPage so
-       crawlers and AI search agents see a coherent entity description.
-       FAQ answers MUST stay in sync with the visible FAQ section inside
-       #launched-content in <main>.
-       NOTE: aggregateRating is intentionally omitted until the App Store /
-       Play Store have ≥5 genuine ratings — placeholder ratings violate
-       Google's policy and fail the Rich Results Test. Add it (with real
-       ratingValue/ratingCount) to the MobileApplication node once the
-       reviews exist. See issue #47. -->
+  <!-- Structured Data. App, FAQ and HowTo nodes were removed when Rebuy
+       closed, so search engines stop offering the app. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,145 +57,36 @@
           "height": 630
         },
         "sameAs": [
-          "https://apps.apple.com/dk/app/rebuy-kids-secondhand-dk/id6762342818",
-          "https://play.google.com/store/apps/details?id=com.anchorit.rebuy",
           "https://www.facebook.com/profile.php?id=61579549780622"
         ],
         "areaServed": {
           "@type": "Country",
           "name": "Denmark"
         },
-        "contactPoint": [{
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "email": "support@rebuy.dk",
-          "availableLanguage": ["da", "en"]
-        }]
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@rebuy.dk",
+            "availableLanguage": [
+              "da",
+              "en"
+            ]
+          }
+        ]
       },
       {
         "@type": "WebSite",
         "@id": "https://rebuy.dk/#website",
         "name": "Rebuy",
         "url": "https://rebuy.dk/",
-        "inLanguage": ["da", "en"],
-        "publisher": { "@id": "https://rebuy.dk/#organization" }
-      },
-      {
-        "@type": "MobileApplication",
-        "@id": "https://rebuy.dk/#app",
-        "name": "Rebuy",
-        "url": "https://rebuy.dk/",
-        "description": "Hent Rebuy gratis — appen hvor danske børnefamilier køber og sælger brugt børnetøj, babyudstyr og legetøj lokalt i dit nærområde.",
-        "applicationCategory": "ShoppingApplication",
-        "applicationSubCategory": "Marketplace",
-        "operatingSystem": "iOS, Android",
-        "availableOnDevice": ["iPhone", "iPad", "Android"],
-        "inLanguage": ["da", "en"],
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "DKK"
-        },
-        "audience": {
-          "@type": "PeopleAudience",
-          "audienceType": "Parents",
-          "suggestedMinAge": 0,
-          "suggestedMaxAge": 14
-        },
-        "featureList": [
-          "Lokal markedsplads for brugt børnetøj og babyudstyr",
-          "Chat med sælger direkte i appen",
-          "Tag billede og opret annonce på sekunder",
-          "Find annoncer i dit nærområde",
-          "Favoritter og notifikationer"
+        "inLanguage": [
+          "da",
+          "en"
         ],
-        "screenshot": [
-          "https://rebuy.dk/assets/screenshots/ios/da/01-feed@2x.webp",
-          "https://rebuy.dk/assets/screenshots/ios/da/02-detail@2x.webp",
-          "https://rebuy.dk/assets/screenshots/ios/da/03-messages@2x.webp",
-          "https://rebuy.dk/assets/screenshots/ios/da/04-post@2x.webp",
-          "https://rebuy.dk/assets/screenshots/ios/da/05-profile@2x.webp"
-        ],
-        "installUrl": [
-          "https://apps.apple.com/dk/app/rebuy-kids-secondhand-dk/id6762342818",
-          "https://play.google.com/store/apps/details?id=com.anchorit.rebuy"
-        ],
-        "publisher": { "@id": "https://rebuy.dk/#organization" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Hvad er Rebuy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rebuy er en dansk markedsplads, hvor børnefamilier nemt kan købe og sælge brugt børnetøj, legetøj og udstyr lokalt. Vi forbinder forældre i samme nabolag, så handlerne kan ske ansigt til ansigt — uden forsendelse, gebyrer eller besvær."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Hvordan kommer jeg i gang?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Hent Rebuy gratis i App Store eller Google Play, opret en konto, og du er klar til at finde annoncer i dit nærområde eller sælge det, dine børn er vokset fra."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Hvad kan jeg købe og sælge på Rebuy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Brugt børnetøj og babytøj i alle størrelser, legetøj, bøger, sko, overtøj, barnevogne, autostole, babyudstyr og andet, som danske børnefamilier har brug for. Hvis det vedrører børn, hører det hjemme på Rebuy."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Hvad koster det at bruge Rebuy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rebuy er gratis at bruge. Der er ingen gebyrer for at oprette annoncer, chatte med en sælger eller gennemføre en handel. Vi tager heller ikke en del af salgsprisen."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Hvor i Danmark virker Rebuy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rebuy virker i hele Danmark. Appen finder annoncer og købere i dit nærområde — uanset om du bor i København, Aarhus, Odense, Aalborg eller en mindre by."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Hvordan adskiller Rebuy sig fra andre genbrugsapps?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rebuy er bygget specifikt til danske børnefamilier og lokal handel ansigt til ansigt. Ingen forsendelse, ingen tredjeparts betaling — bare et nemt værktøj til at finde og afhænde børneting i dit eget nabolag."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "HowTo",
-        "@id": "https://rebuy.dk/#howto-buy",
-        "name": "Sådan køber du på Rebuy",
-        "description": "Find brugt børnetøj og babyudstyr i dit nærområde i tre trin.",
-        "step": [
-          { "@type": "HowToStep", "position": 1, "name": "Find", "text": "Browse annoncer i dit nærområde." },
-          { "@type": "HowToStep", "position": 2, "name": "Chat", "text": "Aftal pris og afhentning med sælger." },
-          { "@type": "HowToStep", "position": 3, "name": "Mød op", "text": "Handl ansigt til ansigt med en anden familie." }
-        ]
-      },
-      {
-        "@type": "HowTo",
-        "@id": "https://rebuy.dk/#howto-sell",
-        "name": "Sådan sælger du på Rebuy",
-        "description": "Sælg det, dine børn er vokset fra, i tre trin.",
-        "step": [
-          { "@type": "HowToStep", "position": 1, "name": "Tag billede", "text": "Snap et foto af det, dine børn er vokset fra." },
-          { "@type": "HowToStep", "position": 2, "name": "Sæt pris", "text": "Vælg en fair pris, og din annonce er online." },
-          { "@type": "HowToStep", "position": 3, "name": "Aftal afhentning", "text": "Chat med køberen og aftal et lokalt møde." }
-        ]
+        "publisher": {
+          "@id": "https://rebuy.dk/#organization"
+        }
       }
     ]
   }
@@ -213,12 +96,6 @@
   <meta name="theme-color" content="#FAFAF9">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-  <!-- Smart App Banner (iOS Safari). app-id matches APP_STORE_URL in
-       site.config.js (.../id6762342818). Android Chrome's equivalent is
-       related_applications + prefer_related_applications in
-       manifest.webmanifest. -->
-  <meta name="apple-itunes-app" content="app-id=6762342818">
 
   <!-- Favicon + PWA manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
@@ -927,13 +804,24 @@ outline: none;
 
   <main>
 
+    <!-- CLOSED CONTENT — shown when SITE_MODE = "closed". -->
+    <!--build:mode-closed:start-->
+    <section id="closed-content">
+      <div class="hero">
+        <img src="assets/logos/logo-animated.svg" alt="" class="hero-logo" width="180" height="134">
+        <h1 data-i18n="closed.title">Rebuy er lukket</h1>
+        <p class="hero-subtitle" data-i18n="closed.subtitle">Tusind tak for jeres støtte. Tak til alle jer, der brugte appen, fortalte andre om den og gav børneting et nyt hjem i nabolaget.</p>
+      </div>
+    </section>
+    <!--build:mode-closed:end-->
+
     <!-- ============================================================
          PRE-LAUNCH CONTENT
-         Stripped from the deployed HTML when SITE_MODE = "launched"
+         Stripped from the deployed HTML unless SITE_MODE = "prelaunch"
          by scripts/build-modes.js. See CLAUDE.md → "Site modes".
          ============================================================ -->
     <!--build:mode-prelaunch:start-->
-    <section id="prelaunch-content">
+    <section id="prelaunch-content" class="hidden">
 
       <!-- Hero -->
       <div class="hero">
@@ -968,7 +856,7 @@ outline: none;
 
     <!-- ============================================================
          LAUNCHED CONTENT
-         Stripped from the deployed HTML when SITE_MODE = "prelaunch"
+         Stripped from the deployed HTML unless SITE_MODE = "launched"
          by scripts/build-modes.js. See CLAUDE.md → "Site modes".
          ============================================================ -->
     <!--build:mode-launched:start-->

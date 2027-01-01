@@ -264,7 +264,7 @@ components:
 
 ## Overview
 
-Rebuy is a Danish location-based marketplace for buying and selling kids' items. The marketing site is a small, two-mode brochure for the iOS/Android app — `prelaunch` (teaser + email capture) and `launched` (store buttons + screenshot showcase) — controlled by `site.config.js`. The visual identity is intentionally **domestic and mom-friendly** rather than enterprise-clean: warm off-white canvas, a single soft pink that runs every primary surface, generous rounded corners on every interactive element, and a hand-drawn mom-with-stroller SVG mascot that floats gently in the hero.
+Rebuy is a Danish location-based marketplace for buying and selling kids' items. The marketing site is a small, three-mode brochure for the iOS/Android app — `prelaunch` (teaser + email capture), `launched` (store buttons + screenshot showcase) and `closed` (farewell hero only, the current mode) — controlled by `site.config.js`. The visual identity is intentionally **domestic and mom-friendly** rather than enterprise-clean: warm off-white canvas, a single soft pink that runs every primary surface, generous rounded corners on every interactive element, and a hand-drawn mom-with-stroller SVG mascot that floats gently in the hero.
 
 The base canvas is a **warm off-white** (`{colors.bg}` — #FAFAF9) — never pure white — with a deep near-black ink (`{colors.ink}` — #1A1A1A) for headlines and body. A single voltage of **Rebuy Pink** (`{colors.primary}` — #F5A9A9) and its lighter sibling **Pink Light** (`{colors.primary-light}` — #FBCECE) carries every primary moment: the CTA gradient, the hero badge, the feature-card icon tile, the pink-glow shadow, the focus ring, and the bottom-of-page CTA banner. There is no secondary brand color, no dark mode, and no accent palette — additional non-brand color appears only in semantic states (success / warning / error) borrowed straight from iOS system colors to match the app.
 
@@ -468,4 +468,4 @@ The hero logo and the pink-glow shadow visually round the silhouette of the page
 - **Do** keep all touch targets at minimum 48px tall. The language toggle is visually small but its hit area is 48×48 — preserve that pattern.
 - **Do** use `env(safe-area-inset-*)` on any new fixed / sticky element near the page edges.
 - **Don't** ship copy inside an HTML element without a `data-i18n` attribute and corresponding entries in both the `da` and `en` objects in `js/i18n.js`. Danish is the default; English is the toggle. One-language-only strings are a regression.
-- **Don't** introduce a third site mode beyond `prelaunch` and `launched` without first updating `site.config.js` and the documentation in `CLAUDE.md`.
+- **Don't** introduce a site mode beyond `prelaunch`, `launched` and `closed` without first updating `site.config.js` and the documentation in `CLAUDE.md`.

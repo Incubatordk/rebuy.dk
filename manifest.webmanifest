@@ -1,7 +1,7 @@
 {
-  "name": "Rebuy — Køb og sælg brugt børnetøj lokalt",
+  "name": "Rebuy",
   "short_name": "Rebuy",
-  "description": "Rebuy er den nye app for danske børnefamilier — køb og sælg brugt børnetøj, babyudstyr og legetøj lokalt.",
+  "description": "Rebuy er lukket. Tusind tak til alle, der har støttet os og givet børneting et nyt hjem.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -11,18 +11,6 @@
   "lang": "da",
   "dir": "ltr",
   "categories": ["shopping", "lifestyle"],
-  "related_applications": [
-    {
-      "platform": "play",
-      "id": "com.anchorit.rebuy",
-      "url": "https://play.google.com/store/apps/details?id=com.anchorit.rebuy"
-    },
-    {
-      "platform": "itunes",
-      "url": "https://apps.apple.com/dk/app/rebuy-kids-secondhand-dk/id6762342818"
-    }
-  ],
-  "prefer_related_applications": true,
   "icons": [
     {
       "src": "/assets/logos/icon-192.png",

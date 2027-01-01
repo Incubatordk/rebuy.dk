@@ -16,7 +16,7 @@ Pushes to `main` auto-deploy to GitHub Pages via GitHub Actions.
 
 ## Site Modes
 
-The site has two modes: a pre-launch teaser and a post-launch app download page.
+The site has three modes: a pre-launch teaser, a post-launch app download page, and a closed page. Rebuy has shut down, so the current mode is `"closed"`.
 
 ### Switching from pre-launch to launched
 
@@ -37,6 +37,7 @@ Commit and push — the site will redeploy automatically.
 |------|---------------|
 | `"prelaunch"` | Teaser page with "Coming soon" badge and email signup form |
 | `"launched"` | App download page with App Store / Google Play buttons |
+| `"closed"` | Farewell page that says Rebuy has closed |
 
 ### Testing both modes locally
 

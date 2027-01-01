@@ -72,31 +72,24 @@
   }
 
   // ---- Site mode switching ----
-  // URL param ?mode=launched or ?mode=prelaunch overrides config (for testing
-  // in local dev, where both sections are still present in the DOM). In
-  // production scripts/build-modes.js strips the inactive section at build
-  // time, so one of these getElementById lookups will return null — every
-  // toggle below is null-guarded for that reason.
+  // URL param ?mode=closed|launched|prelaunch overrides config (for testing in
+  // local dev, where all sections are still present in the DOM). In production
+  // scripts/build-modes.js strips the inactive sections at build time, so a
+  // request for a stripped section falls back to the configured mode.
 
+  var sections = {};
+  ["closed", "launched", "prelaunch"].forEach(function (name) {
+    var el = document.getElementById(name + "-content");
+    if (el) sections[name] = el;
+  });
   var urlMode = new URLSearchParams(window.location.search).get("mode");
-  var mode = (urlMode === "launched" || urlMode === "prelaunch") ? urlMode : SITE_CONFIG.SITE_MODE;
-  var prelaunchEl = document.getElementById("prelaunch-content");
-  var launchedEl = document.getElementById("launched-content");
+  var mode = Object.keys(sections).indexOf(urlMode) !== -1 ? urlMode : SITE_CONFIG.SITE_MODE;
 
-  // If the caller asks (via ?mode=…) for a section that was stripped at build
-  // time, fall back to whichever section survived. Without this fallback,
-  // ?mode=launched in production (where launched-content is stripped) hides
-  // the prelaunch section and renders a blank page.
-  if (mode === "launched" && !launchedEl) mode = "prelaunch";
-  if (mode === "prelaunch" && !prelaunchEl) mode = "launched";
+  Object.keys(sections).forEach(function (name) {
+    sections[name].classList.toggle("hidden", name !== mode);
+  });
 
-  if (mode === "launched") {
-    if (prelaunchEl) prelaunchEl.classList.add("hidden");
-    if (launchedEl) launchedEl.classList.remove("hidden");
-  } else {
-    if (prelaunchEl) prelaunchEl.classList.remove("hidden");
-    if (launchedEl) launchedEl.classList.add("hidden");
-
+  if (mode === "prelaunch") {
     // Hide footer links (privacy/terms) in prelaunch mode
     var footerLinks = document.querySelector(".footer-links");
     if (footerLinks) footerLinks.classList.add("hidden");
